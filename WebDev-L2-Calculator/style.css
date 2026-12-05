@@ -1,0 +1,328 @@
+/* ═══════════════════════════════════════════════════════════
+   Calculator – style.css
+   Oasis Infobyte Internship | Web Dev Level 2 | Task 1
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── 1. CSS Custom Properties ───────────────────────────── */
+:root {
+  /* Palette */
+  --clr-bg:            #0d0d14;
+  --clr-surface:       #16161f;
+  --clr-surface-2:     #1e1e2a;
+  --clr-border:        rgba(255, 255, 255, 0.07);
+
+  --clr-num:           #1e1e2a;
+  --clr-num-hover:     #272735;
+  --clr-num-active:    #2f2f42;
+
+  --clr-fn:            #252532;
+  --clr-fn-hover:      #2e2e3e;
+  --clr-fn-active:     #38384e;
+
+  --clr-op:            #2a2040;
+  --clr-op-hover:      #352850;
+  --clr-op-active:     #42315f;
+  --clr-op-selected:   #7c3aed;
+
+  --clr-eq:            #7c3aed;
+  --clr-eq-hover:      #6d28d9;
+  --clr-eq-active:     #5b21b6;
+
+  --clr-text-primary:  #f1f1f5;
+  --clr-text-secondary:#9494a8;
+  --clr-text-op:       #a78bfa;
+  --clr-text-fn:       #94a3b8;
+  --clr-error:         #f87171;
+
+  /* Sizing */
+  --calc-width:        360px;
+  --btn-radius:        14px;
+  --calc-radius:       28px;
+  --gap:               10px;
+
+  /* Shadows */
+  --shadow-calc: 0 32px 80px rgba(0, 0, 0, 0.6),
+                 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --shadow-btn:  0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-eq:   0 4px 20px rgba(124, 58, 237, 0.45);
+
+  /* Transitions */
+  --trans-btn:   120ms ease;
+  --trans-disp:  200ms ease;
+}
+
+/* ── 2. Reset & Base ────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--clr-bg);
+  color: var(--clr-text-primary);
+  min-height: 100vh;        /* fallback for older browsers */
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── 3. Page Layout ─────────────────────────────────────── */
+.page-wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px 12px;
+  overflow: hidden;
+}
+
+/* Decorative gradient blobs */
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 0;
+}
+.blob-1 {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, #7c3aed, transparent 70%);
+  top: -100px;
+  right: -80px;
+}
+.blob-2 {
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, #2563eb, transparent 70%);
+  bottom: 40px;
+  left: -60px;
+}
+
+/* ── 4. Calculator Shell ────────────────────────────────── */
+.calculator {
+  position: relative;
+  z-index: 1;
+  width: var(--calc-width);
+  max-width: 100%;
+  background: var(--clr-surface);
+  border-radius: var(--calc-radius);
+  box-shadow: var(--shadow-calc);
+  border: 1px solid var(--clr-border);
+  overflow: hidden;
+  /* Subtle inner glow at top */
+  background-image: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.03) 0%,
+    transparent 40%
+  );
+}
+
+/* ── 5. Display ─────────────────────────────────────────── */
+.display {
+  padding: 28px 24px 20px;
+  min-height: 128px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 6px;
+  background: var(--clr-surface);
+  border-bottom: 1px solid var(--clr-border);
+  user-select: none;
+}
+
+.display__expression {
+  font-size: 0.9rem;
+  color: var(--clr-text-secondary);
+  min-height: 1.3em;
+  word-break: break-all;
+  text-align: right;
+  transition: color var(--trans-disp);
+  letter-spacing: 0.03em;
+}
+
+.display__result {
+  font-size: 3rem;
+  font-weight: 300;
+  color: var(--clr-text-primary);
+  word-break: break-all;
+  text-align: right;
+  line-height: 1.1;
+  transition: font-size var(--trans-disp), color var(--trans-disp);
+  letter-spacing: -0.02em;
+}
+
+/* Dynamic font shrink for long results */
+.display__result.medium { font-size: 2.2rem; }
+.display__result.small  { font-size: 1.6rem; }
+.display__result.error  { color: var(--clr-error); font-size: 1.5rem; }
+
+/* ── 6. Keypad Grid ─────────────────────────────────────── */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+  padding: 16px;
+  background: var(--clr-surface-2);
+}
+
+/* ── 7. Buttons – Base ──────────────────────────────────── */
+.btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 72px;
+  border-radius: var(--btn-radius);
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  box-shadow: var(--shadow-btn);
+  transition:
+    background-color var(--trans-btn),
+    transform var(--trans-btn),
+    box-shadow var(--trans-btn);
+  /* Subtle top highlight */
+  border-top: 1px solid rgba(255,255,255,0.08);
+  overflow: hidden;
+}
+
+/* Ripple layer */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0);
+  border-radius: inherit;
+  transition: background var(--trans-btn);
+}
+.btn:active::after {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.btn:hover  { transform: translateY(-1px); }
+.btn:active { transform: translateY(1px); box-shadow: none; }
+
+/* ── 8. Button Variants ─────────────────────────────────── */
+
+/* Number buttons */
+.btn--num {
+  background: var(--clr-num);
+  color: var(--clr-text-primary);
+}
+.btn--num:hover  { background: var(--clr-num-hover); }
+.btn--num:active { background: var(--clr-num-active); }
+
+/* Function buttons (C, ⌫, %) */
+.btn--fn {
+  background: var(--clr-fn);
+  color: var(--clr-text-fn);
+  font-size: 1.1rem;
+}
+.btn--fn:hover  { background: var(--clr-fn-hover); }
+.btn--fn:active { background: var(--clr-fn-active); }
+
+/* Operator buttons */
+.btn--op {
+  background: var(--clr-op);
+  color: var(--clr-text-op);
+  font-size: 1.5rem;
+}
+.btn--op:hover  { background: var(--clr-op-hover); }
+.btn--op:active { background: var(--clr-op-active); }
+
+/* Operator selected state */
+.btn--op.is-selected {
+  background: var(--clr-op-selected);
+  color: #fff;
+  box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.5), var(--shadow-btn);
+}
+
+/* Equals button */
+.btn--eq {
+  background: var(--clr-eq);
+  color: #fff;
+  font-size: 1.5rem;
+  box-shadow: var(--shadow-eq);
+}
+.btn--eq:hover  { background: var(--clr-eq-hover); box-shadow: var(--shadow-eq); }
+.btn--eq:active { background: var(--clr-eq-active); box-shadow: none; }
+
+/* Zero button – spans 2 columns */
+.btn--zero {
+  grid-column: span 2;
+  justify-content: flex-start;
+  padding-left: 28px;
+}
+
+/* ── 9. Keyboard focus ring ─────────────────────────────── */
+.btn:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 2px;
+}
+
+/* ── 10. Footer ─────────────────────────────────────────── */
+.page-footer {
+  position: relative;
+  z-index: 1;
+  padding: 14px;
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+/* ── 11. Responsive ─────────────────────────────────────── */
+
+/* Large mobile / small tablet: compact */
+@media (max-width: 400px) {
+  :root {
+    --calc-width: 100%;
+    --btn-radius: 12px;
+    --gap: 8px;
+  }
+  .btn { height: 64px; font-size: 1.2rem; }
+  .btn--op, .btn--eq { font-size: 1.35rem; }
+  .display__result { font-size: 2.6rem; }
+  .display { padding: 22px 20px 16px; min-height: 110px; }
+  .keypad  { padding: 12px; }
+}
+
+/* Very small screens */
+@media (max-width: 320px) {
+  :root { --gap: 6px; }
+  .btn { height: 56px; font-size: 1.1rem; }
+  .display__result { font-size: 2.2rem; }
+}
+
+/* Tablet / Desktop: add comfortable spacing */
+@media (min-width: 480px) {
+  :root { --calc-width: 380px; }
+  .btn { height: 76px; }
+}
+
+/* Landscape orientation on small height screens */
+@media (max-height: 640px) and (orientation: landscape) {
+  .btn { height: 56px; }
+  .display { min-height: 90px; padding: 16px 20px 12px; }
+  .display__result { font-size: 2.2rem; }
+}

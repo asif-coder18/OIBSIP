@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">🔐 MyApp</div>
+    <div class="nav-user">
+      <span id="nav-username">User</span>
+      <button class="btn-logout" onclick="handleLogout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+    <div class="welcome-card">
+      <div class="welcome-icon">👋</div>
+      <h1>Welcome, <span id="display-name">User</span>!</h1>
+      <p>You are successfully logged in.</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📧</div>
+        <div class="stat-label">Email</div>
+        <div class="stat-value" id="display-email">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <div class="stat-label">Member Since</div>
+        <div class="stat-value" id="display-joined">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🕒</div>
+        <div class="stat-label">Last Login</div>
+        <div class="stat-value" id="display-last-login">—</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
