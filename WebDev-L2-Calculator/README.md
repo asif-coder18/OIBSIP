@@ -147,5 +147,5 @@ No build step, no server, no installation required.
 **Asiful Maula Abir**
 Oasis Infobyte Web Development Intern
 
-- GitHub: [github.com/your-username](https://github.com/your-username)
-- LinkedIn: [linkedin.com/in/your-username](https://linkedin.com/in/your-username)
+- GitHub: [OIBSIP – Calculator Project](https://github.com/asif-coder18/OIBSIP/tree/main/WebDev-L2-Calculator)
+- LinkedIn: [Asiful Maula Abir](https://www.linkedin.com/in/asiful-maula-abir-9b1638346/)
