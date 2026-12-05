@@ -4,115 +4,321 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="description" content="A tribute page dedicated to Dr. A. P. J. Abdul Kalam – scientist, president, and visionary." />
-  <title>Tribute Page — Dr. A. P. J. Abdul Kalam</title>
+  <title>Dr. A. P. J. Abdul Kalam — Tribute</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+
+  <!-- ═══════════════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════════════ -->
+  <header class="hero" id="hero">
+
+    <!-- Full-bleed background layer -->
+    <div class="hero-bg" aria-hidden="true">
+      <!-- Space gradient + stars -->
+      <div class="hero-bg__stars"></div>
+
+      <!-- Ashoka Chakra — upper left -->
+      <div class="hero-bg__chakra" aria-hidden="true">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="90" stroke="rgba(22,139,206,0.18)" stroke-width="3"/>
+          <circle cx="100" cy="100" r="60" stroke="rgba(22,139,206,0.12)" stroke-width="2"/>
+          <circle cx="100" cy="100" r="12" fill="rgba(22,139,206,0.20)" stroke="rgba(22,139,206,0.35)" stroke-width="2"/>
+          <!-- 24 spokes -->
+          <g stroke="rgba(22,139,206,0.22)" stroke-width="1.5" stroke-linecap="round">
+            <line x1="100" y1="10"  x2="100" y2="88"/>
+            <line x1="100" y1="112" x2="100" y2="190"/>
+            <line x1="10"  y1="100" x2="88"  y2="100"/>
+            <line x1="112" y1="100" x2="190" y2="100"/>
+            <line x1="27"  y1="27"  x2="85"  y2="85"/>
+            <line x1="115" y1="115" x2="173" y2="173"/>
+            <line x1="173" y1="27"  x2="115" y2="85"/>
+            <line x1="85"  y1="115" x2="27"  y2="173"/>
+            <line x1="14"  y1="62"  x2="86"  y2="93"/>
+            <line x1="114" y1="107" x2="186" y2="138"/>
+            <line x1="62"  y1="14"  x2="93"  y2="86"/>
+            <line x1="107" y1="114" x2="138" y2="186"/>
+            <line x1="186" y1="62"  x2="114" y2="93"/>
+            <line x1="86"  y1="107" x2="14"  y2="138"/>
+            <line x1="138" y1="14"  x2="107" y2="86"/>
+            <line x1="93"  y1="114" x2="62"  y2="186"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Rocket — upper right -->
+      <div class="hero-bg__rocket" aria-hidden="true">
+        <svg viewBox="0 0 120 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Exhaust flame -->
+          <ellipse cx="60" cy="295" rx="18" ry="30" fill="url(#flame)" opacity="0.7"/>
+          <defs>
+            <radialGradient id="flame" cx="50%" cy="30%" r="60%">
+              <stop offset="0%" stop-color="#FFB547"/>
+              <stop offset="60%" stop-color="#FF6B2B" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </radialGradient>
+          </defs>
+          <!-- Body -->
+          <path d="M60 10 C38 40 30 90 30 150 L30 240 Q60 260 90 240 L90 150 C90 90 82 40 60 10Z"
+                fill="url(#rocketBody)" opacity="0.75"/>
+          <defs>
+            <linearGradient id="rocketBody" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#102B50"/>
+              <stop offset="50%" stop-color="#168BCE" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#102B50"/>
+            </linearGradient>
+          </defs>
+          <!-- Nose cap -->
+          <path d="M60 10 C50 30 46 60 46 80 Q60 70 74 80 C74 60 70 30 60 10Z"
+                fill="#20D6C2" opacity="0.6"/>
+          <!-- Left fin -->
+          <path d="M30 200 L10 240 L30 230Z" fill="#168BCE" opacity="0.5"/>
+          <!-- Right fin -->
+          <path d="M90 200 L110 240 L90 230Z" fill="#168BCE" opacity="0.5"/>
+          <!-- Window -->
+          <circle cx="60" cy="130" r="12" fill="none" stroke="#20D6C2" stroke-width="2" opacity="0.6"/>
+          <circle cx="60" cy="130" r="7"  fill="rgba(32,214,194,0.15)"/>
+        </svg>
+      </div>
+
+      <!-- Tricolor wave bands (saffron / white / green) -->
+      <div class="hero-bg__waves" aria-hidden="true">
+        <svg viewBox="0 0 1200 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Saffron wave -->
+          <path d="M0,60 C200,100 400,20 600,60 C800,100 1000,20 1200,60 L1200,0 L0,0Z"
+                fill="rgba(255,153,51,0.18)"/>
+          <!-- White wave -->
+          <path d="M0,80 C150,110 350,50 600,80 C850,110 1050,50 1200,80 L1200,160 L0,160Z"
+                fill="rgba(248,250,252,0.06)"/>
+          <!-- Green wave -->
+          <path d="M0,110 C200,80 450,140 600,110 C750,80 1000,140 1200,110 L1200,160 L0,160Z"
+                fill="rgba(19,136,8,0.14)"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Hero text content -->
+    <div class="hero__content">
+
+      <!-- Indian flag mini -->
+      <div class="hero__flag" aria-label="Indian flag" aria-hidden="true">
+        <div class="flag-stripe flag-saffron"></div>
+        <div class="flag-stripe flag-white">
+          <div class="flag-chakra"></div>
+        </div>
+        <div class="flag-stripe flag-green"></div>
+      </div>
+
+      <!-- Title -->
+      <h1 id="title" class="hero__title">
+        Dr. A. P. J. <em>Abdul Kalam</em>
+      </h1>
+
+      <!-- Rule -->
+      <div class="hero__rule" aria-hidden="true">
+        <span class="rule-line"></span>
+        <span class="rule-diamond"></span>
+        <span class="rule-line"></span>
+      </div>
+
+      <!-- Subtitle -->
+      <p class="hero__subtitle">The Missile Man of India &amp; People's President</p>
+
+      <!-- Portrait panel — wide glassmorphism card -->
+      <div class="portrait-panel">
+
+        <!-- Orbit rings -->
+        <div class="orbit orbit-1" aria-hidden="true"></div>
+        <div class="orbit orbit-2" aria-hidden="true"></div>
+
+        <figure id="img-div" class="portrait-panel__figure">
+          <div class="portrait-panel__frame">
+            <div class="portrait-glow" aria-hidden="true"></div>
+            <img
+              id="image"
+              src="images/kalam.jpg"
+              alt="Dr. A. P. J. Abdul Kalam, 11th President of India"
+            />
+          </div>
+          <figcaption id="img-caption">
+            Dr. Kalam addressing students — his greatest passion was inspiring youth.
+          </figcaption>
+          <p class="img-credit">
+            Image source:
+            <a href="https://commons.wikimedia.org/wiki/File:A._P._J._Abdul_Kalam.jpg"
+               target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
+            — released into the public domain.
+          </p>
+        </figure>
+
+      </div><!-- .portrait-panel -->
+
+    </div><!-- .hero__content -->
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════
+       MAIN CONTENT
+  ═══════════════════════════════════════════════════ -->
   <main id="main">
 
-    <!-- ── Title & Tagline ─────────────────────────────── -->
-    <h1 id="title">Dr. A. P. J. Abdul Kalam</h1>
-    <p class="subtitle">The Missile Man of India &amp; People's President</p>
+    <!-- ── ABOUT ─────────────────────────────────────── -->
+    <section id="biography" class="reveal">
 
-    <!-- ── Image ──────────────────────────────────────── -->
-    <figure id="img-div">
-      <img
-        id="image"
-        src="images/kalam.jpg"
-        alt="Dr. A. P. J. Abdul Kalam, 11th President of India"
-      />
-      <figcaption id="img-caption">
-        Dr. Kalam addressing students — his greatest passion was inspiring youth.
-      </figcaption>
-      <p class="img-credit">
-        Image source:
-        <a href="https://commons.wikimedia.org/wiki/File:A._P._J._Abdul_Kalam.jpg"
-           target="_blank" rel="noopener noreferrer">
-          Wikimedia Commons
-        </a>
-        — released into the public domain.
-      </p>
-    </figure>
+      <div class="card card--teal">
+        <!-- Decorative gold vertical light -->
+        <div class="card__deco-light" aria-hidden="true"></div>
 
-    <!-- ── Biography ──────────────────────────────────── -->
-    <section id="biography">
-      <h2>About Dr. Kalam</h2>
+        <header class="card__header">
+          <div class="card__icon card__icon--teal" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <rect x="3" y="2" width="16" height="18" rx="3" stroke="#20D6C2" stroke-width="1.6"/>
+              <line x1="7" y1="7"  x2="15" y2="7"  stroke="#20D6C2" stroke-width="1.4" stroke-linecap="round"/>
+              <line x1="7" y1="11" x2="15" y2="11" stroke="#20D6C2" stroke-width="1.4" stroke-linecap="round"/>
+              <line x1="7" y1="15" x2="11" y2="15" stroke="#20D6C2" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h2>About <span class="accent-gold">Dr. Kalam</span></h2>
+        </header>
 
-      <p>
-        Avul Pakir Jainulabdeen Abdul Kalam was born on October 15, 1931, in the small
-        island town of Rameswaram, Tamil Nadu, into a modest family. Growing up in humble
-        circumstances, he sold newspapers as a child to support his family's income. Despite
-        limited financial resources, his curiosity about flight and the natural world drove
-        him to pursue science with quiet determination. His early years in Rameswaram,
-        surrounded by the sea and steeped in a spirit of communal harmony, shaped a
-        worldview that he carried for the rest of his life.
-      </p>
+        <div class="card__divider card__divider--teal" aria-hidden="true"></div>
 
-      <p>
-        After completing his physics degree at Saint Joseph's College and his aerospace
-        engineering studies at the Madras Institute of Technology, Kalam joined the Defence
-        Research and Development Organisation in 1960. He later moved to the Indian Space
-        Research Organisation, where he served as project director for the SLV-III — the
-        rocket that successfully placed India's Rohini satellite into orbit in 1980. This
-        achievement established India as a space-faring nation and announced Kalam as one
-        of the country's most gifted technical minds. His contributions to guided missile
-        development under the Integrated Guided Missile Development Programme — including
-        the Agni and Prithvi missiles — earned him the nickname "Missile Man of India."
-      </p>
+        <div class="card__body">
+          <p>Avul Pakir Jainulabdeen Abdul Kalam was born on October 15, 1931, in the small island town of Rameswaram, Tamil Nadu, into a modest family. Growing up in humble circumstances, he sold newspapers as a child to support his family's income. Despite limited financial resources, his curiosity about flight and the natural world drove him to pursue science with quiet determination. His early years in Rameswaram, surrounded by the sea and steeped in a spirit of communal harmony, shaped a worldview that he carried for the rest of his life.</p>
 
-      <p>
-        Beyond his scientific accomplishments, Kalam believed deeply that technology must
-        serve people. He envisioned a developed India by 2020 — a vision he outlined in
-        his widely read book <em>India 2020</em> — and spent decades advocating for
-        science education in rural communities. As the 11th President of India from 2002
-        to 2007, he was known for his accessibility, his warmth towards children, and his
-        refusal to let the trappings of high office distance him from ordinary citizens.
-        He remained an active teacher and speaker long after leaving the presidency,
-        visiting universities and schools across the country.
-      </p>
+          <p>After completing his physics degree at Saint Joseph's College and his aerospace engineering studies at the Madras Institute of Technology, Kalam joined the Defence Research and Development Organisation in 1960. He later moved to the Indian Space Research Organisation, where he served as project director for the SLV-III — the rocket that successfully placed India's Rohini satellite into orbit in 1980. This achievement established India as a space-faring nation and announced Kalam as one of the country's most gifted technical minds. His contributions to guided missile development under the Integrated Guided Missile Development Programme — including the Agni and Prithvi missiles — earned him the nickname "Missile Man of India."</p>
 
-      <p>
-        Dr. Kalam passed away on July 27, 2015, while delivering a lecture on creating a
-        liveable planet at the Indian Institute of Management Shillong — a fitting end for
-        a man who never stopped teaching. He was awarded the Bharat Ratna, India's highest
-        civilian honour, in 1997, along with the Padma Bhushan and Padma Vibhushan in
-        earlier years. His legacy endures not only in India's aerospace and defence
-        capabilities but in the millions of young people he inspired to dream beyond their
-        circumstances and work with integrity toward a larger purpose.
-      </p>
+          <p>Beyond his scientific accomplishments, Kalam believed deeply that technology must serve people. He envisioned a developed India by 2020 — a vision he outlined in his widely read book <em>India 2020</em> — and spent decades advocating for science education in rural communities. As the 11th President of India from 2002 to 2007, he was known for his accessibility, his warmth towards children, and his refusal to let the trappings of high office distance him from ordinary citizens. He remained an active teacher and speaker long after leaving the presidency, visiting universities and schools across the country.</p>
+
+          <p>Dr. Kalam passed away on July 27, 2015, while delivering a lecture on creating a liveable planet at the Indian Institute of Management Shillong — a fitting end for a man who never stopped teaching. He was awarded the Bharat Ratna, India's highest civilian honour, in 1997, along with the Padma Bhushan and Padma Vibhushan in earlier years. His legacy endures not only in India's aerospace and defence capabilities but in the millions of young people he inspired to dream beyond their circumstances and work with integrity toward a larger purpose.</p>
+        </div>
+      </div>
+
     </section>
 
-    <!-- ── Timeline & Quote ───────────────────────────── -->
-    <section id="tribute-info">
-      <h2>A Life of Purpose</h2>
-      <ul class="timeline">
-        <li><span class="year">1931</span> Born on October 15 in Rameswaram, Tamil Nadu, India</li>
-        <li><span class="year">1954</span> Graduated in Physics from Saint Joseph's College, Tiruchirappalli</li>
-        <li><span class="year">1960</span> Joined DRDO as a scientist after completing aerospace engineering at MIT, Chennai</li>
-        <li><span class="year">1969</span> Transferred to ISRO; project director of India's first Satellite Launch Vehicle (SLV-III)</li>
-        <li><span class="year">1980</span> SLV-III successfully deployed Rohini satellite — India enters the space club</li>
-        <li><span class="year">1992</span> Becomes Scientific Adviser to the Defence Minister</li>
-        <li><span class="year">1997</span> Awarded Bharat Ratna, India's highest civilian honour</li>
-        <li><span class="year">1998</span> Key figure in Pokhran-II nuclear tests (Operation Shakti)</li>
-        <li><span class="year">2002</span> Elected 11th President of India — the "People's President"</li>
-        <li><span class="year">2007</span> Returned to academic life; taught at IITs, IIMs, and universities</li>
-        <li><span class="year">2015</span> Passed away on July 27 while delivering a lecture at IIM Shillong</li>
-      </ul>
+    <!-- ── TIMELINE ───────────────────────────────────── -->
+    <section id="tribute-info" class="reveal">
 
-      <blockquote>
-        <p>"Dream, Dream, Dream. Dreams transform into thoughts and thoughts result in action."</p>
-        <cite>— Dr. A. P. J. Abdul Kalam</cite>
-      </blockquote>
+      <div class="card card--purple">
+
+        <header class="card__header">
+          <div class="card__icon card__icon--gold" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <rect x="2" y="4" width="18" height="16" rx="3" stroke="#FFB547" stroke-width="1.6"/>
+              <line x1="2"  y1="8"  x2="20" y2="8"  stroke="#FFB547" stroke-width="1.4"/>
+              <line x1="7"  y1="2"  x2="7"  y2="6"  stroke="#FFB547" stroke-width="1.6" stroke-linecap="round"/>
+              <line x1="15" y1="2"  x2="15" y2="6"  stroke="#FFB547" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h2>A Life of <span class="accent-gold">Purpose</span></h2>
+        </header>
+
+        <div class="card__divider card__divider--purple" aria-hidden="true"></div>
+
+        <div class="card__body">
+          <div class="timeline-wrap">
+            <div class="timeline-line" aria-hidden="true"></div>
+            <ul class="timeline">
+              <li class="tl-item">
+                <div class="tl-dot" aria-hidden="true"></div>
+                <span class="year">1931</span>
+                <span class="tl-text">Born on October 15 in Rameswaram, Tamil Nadu, India</span>
+              </li>
+              <li class="tl-item">
+                <div class="tl-dot" aria-hidden="true"></div>
+                <span class="year">1954</span>
+                <span class="tl-text">Graduated in Physics from Saint Joseph's College, Tiruchirappalli</span>
+              </li>
+              <li class="tl-item">
+                <div class="tl-dot" aria-hidden="true"></div>
+                <span class="year">1960</span>
+                <span class="tl-text">Joined DRDO as a scientist after completing aerospace engineering at MIT, Chennai</span>
+              </li>
+              <li class="tl-item">
+                <div class="tl-dot" aria-hidden="true"></div>
+                <span class="year">1969</span>
+                <span class="tl-text">Transferred to ISRO; project director of India's first Satellite Launch Vehicle (SLV-III)</span>
+              </li>
+              <li class="tl-item">
+                <div class="tl-dot" aria-hidden="true"></div>
+                <span class="year">1980</span>
+                <span class="tl-text">SLV-III successfully deployed Rohini satellite — India enters the space club</span>
+              </li>
+              <li class="tl-item">
+                <div class="tl-dot" aria-hidden="true"></div>
+                <span class="year">1992</span>
+                <span class="tl-text">Becomes Scientific Adviser to the Defence Minister</span>
+              </li>
+              <li class="tl-item">
+                <div class="tl-dot" aria-hidden="true"></div>
+                <span class="year">1997</span>
+                <span class="tl-text">Awarded Bharat Ratna, India's highest civilian honour</span>
+              </li>
+              <li class="tl-item">
+                <div class="tl-dot" aria-hidden="true"></div>
+                <span class="year">1998</span>
+                <span class="tl-text">Key figure in Pokhran-II nuclear tests (Operation Shakti)</span>
+              </li>
+              <li class="tl-item">
+                <div class="tl-dot" aria-hidden="true"></div>
+                <span class="year">2002</span>
+                <span class="tl-text">Elected 11th President of India — the "People's President"</span>
+              </li>
+              <li class="tl-item">
+                <div class="tl-dot" aria-hidden="true"></div>
+                <span class="year">2007</span>
+                <span class="tl-text">Returned to academic life; taught at IITs, IIMs, and universities</span>
+              </li>
+              <li class="tl-item">
+                <div class="tl-dot" aria-hidden="true"></div>
+                <span class="year">2015</span>
+                <span class="tl-text">Passed away on July 27 while delivering a lecture at IIM Shillong</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
     </section>
 
-    <!-- ── Learn More ──────────────────────────────────── -->
-    <p class="learn-more">
-      Read more about him on his
-      <a id="tribute-link" href="https://en.wikipedia.org/wiki/A._P._J._Abdul_Kalam" target="_blank" rel="noopener noreferrer">
-        Wikipedia page
-      </a>.
-    </p>
+    <!-- ── QUOTE ──────────────────────────────────────── -->
+    <section class="quote-section reveal">
+      <div class="quote-card">
+        <span class="qm qm--open" aria-hidden="true">"</span>
+        <blockquote>
+          <p>Dream, Dream, Dream. Dreams transform into thoughts and thoughts result in action.</p>
+          <cite>— Dr. A. P. J. Abdul Kalam</cite>
+        </blockquote>
+        <span class="qm qm--close" aria-hidden="true">"</span>
+      </div>
+    </section>
+
+    <!-- ── FOOTER ─────────────────────────────────────── -->
+    <footer class="site-footer reveal">
+      <div class="footer-inner">
+        <div class="footer-book-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <path d="M3 4h7a3 3 0 013 3v11a2 2 0 00-2-2H3V4z" stroke="#FFB547" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M19 4h-7a3 3 0 00-3 3v11a2 2 0 012-2h8V4z" stroke="#FFB547" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="learn-more">
+          Read more about him on his
+          <a id="tribute-link"
+             href="https://en.wikipedia.org/wiki/A._P._J._Abdul_Kalam"
+             target="_blank" rel="noopener noreferrer">
+            Wikipedia page.
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true" style="vertical-align:middle;margin-left:2px">
+              <path d="M5.5 2.5H2a1 1 0 00-1 1v7a1 1 0 001 1h7a1 1 0 001-1V8M7.5 1.5h4m0 0v4m0-4L5.5 7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </p>
+      </div>
+    </footer>
 
   </main>
+
+  <script src="script.js"></script>
 </body>
 </html>

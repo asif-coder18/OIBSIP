@@ -144,8 +144,10 @@ function updateStatus() {
   const completed = tasks.filter(t => t.completed).length;
   const pending   = total - completed;
 
-  statusText.textContent =
-    `${total} total  ·  ${pending} pending  ·  ${completed} completed`;
+  statusText.innerHTML =
+    `<span class="stat-num">${total}</span> total &nbsp;·&nbsp; ` +
+    `<span class="stat-num">${pending}</span> pending &nbsp;·&nbsp; ` +
+    `<span class="stat-num">${completed}</span> completed`;
 }
 
 /* ── Render ───────────────────────────────────────────── */
@@ -169,17 +171,36 @@ function render() {
     li.className = 'task-item' + (task.completed ? ' completed' : '');
     li.dataset.id = task.id;
 
-    // Checkbox
+    // Custom Checkbox wrapper
+    const checkWrap = document.createElement('label');
+    checkWrap.className = 'task-checkbox-wrap';
+
     const checkbox = document.createElement('input');
     checkbox.type    = 'checkbox';
     checkbox.checked = task.completed;
     checkbox.setAttribute('aria-label', `Mark "${escapeHtml(task.text)}" as ${task.completed ? 'incomplete' : 'complete'}`);
     checkbox.addEventListener('change', () => toggleComplete(task.id));
 
+    const customBox = document.createElement('span');
+    customBox.className = 'custom-checkbox';
+    customBox.innerHTML = `<svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true">
+      <path d="M1.5 5l3 3 6-6" stroke="#001a0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`;
+
+    checkWrap.appendChild(checkbox);
+    checkWrap.appendChild(customBox);
+
     // Text
     const span = document.createElement('span');
     span.className   = 'task-text';
     span.textContent = task.text;
+
+    // Status badge
+    const badge = document.createElement('span');
+    badge.className = task.completed
+      ? 'task-badge task-badge--completed'
+      : 'task-badge task-badge--pending';
+    badge.textContent = task.completed ? 'Completed' : 'Pending';
 
     // Actions wrapper
     const actions = document.createElement('div');
@@ -204,8 +225,9 @@ function render() {
     actions.appendChild(editBtn);
     actions.appendChild(deleteBtn);
 
-    li.appendChild(checkbox);
+    li.appendChild(checkWrap);
     li.appendChild(span);
+    li.appendChild(badge);
     li.appendChild(actions);
     taskList.appendChild(li);
   });

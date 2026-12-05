@@ -3,38 +3,78 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="To-Do Web App – Oasis Infobyte Internship Level 2 Task 3" />
-    <title>To-Do App | Oasis Infobyte</title>
+    <meta name="description" content="To-Do Web App — built with HTML, CSS, and JavaScript" />
+    <title>To-Do App</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+
+    <!-- Background neon glows -->
+    <div class="bg-glow glow-tl" aria-hidden="true"></div>
+    <div class="bg-glow glow-br" aria-hidden="true"></div>
 
     <div class="app">
 
       <!-- ── Header ───────────────────────────────────── -->
       <header class="app-header">
-        <h1>To-Do List</h1>
-        <p class="date" id="current-date"></p>
+        <div class="app-header__left">
+          <!-- Checklist icon -->
+          <div class="header-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="1" y="1" width="20" height="20" rx="5" fill="rgba(0,200,120,0.18)" stroke="#00C878" stroke-width="1.5"/>
+              <path d="M6 11l3.5 3.5L16 7" stroke="#00C878" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <h1>To-Do <span class="accent">List</span></h1>
+            <p class="date" id="current-date"></p>
+          </div>
+        </div>
+        <div class="header-decoration" aria-hidden="true">
+          <!-- Decorative calendar icon -->
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="10" width="56" height="50" rx="8" fill="rgba(0,200,120,0.08)" stroke="rgba(0,200,120,0.25)" stroke-width="1.5"/>
+            <rect x="4" y="10" width="56" height="16" rx="8" fill="rgba(0,200,120,0.15)"/>
+            <rect x="20" y="4" width="6" height="12" rx="3" fill="#00C878"/>
+            <rect x="38" y="4" width="6" height="12" rx="3" fill="#00C878"/>
+            <line x1="4" y1="26" x2="60" y2="26" stroke="rgba(0,200,120,0.2)" stroke-width="1"/>
+            <path d="M16 36h8M16 44h12" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="48" cy="46" r="10" fill="#00C878"/>
+            <path d="M43 46l3.5 3.5L53 42" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
       </header>
 
       <!-- ── Add Task ──────────────────────────────────── -->
       <section class="input-section" aria-label="Add new task">
-        <input
-          type="text"
-          id="task-input"
-          placeholder="Add a new task..."
-          maxlength="150"
-          aria-label="New task"
-          autocomplete="off"
-        />
+        <div class="input-wrapper">
+          <span class="input-prefix" aria-hidden="true">+</span>
+          <input
+            type="text"
+            id="task-input"
+            placeholder="Add a new task..."
+            maxlength="150"
+            aria-label="New task"
+            autocomplete="off"
+          />
+        </div>
         <button id="add-btn" aria-label="Add task">Add</button>
       </section>
 
       <!-- ── Filter Bar ────────────────────────────────── -->
       <div class="filter-bar" role="group" aria-label="Filter tasks">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="pending">Pending</button>
-        <button class="filter-btn" data-filter="completed">Completed</button>
+        <button class="filter-btn active" data-filter="all">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="1" y="1" width="5" height="5" rx="1.2" fill="currentColor"/><rect x="8" y="1" width="5" height="5" rx="1.2" fill="currentColor"/><rect x="1" y="8" width="5" height="5" rx="1.2" fill="currentColor"/><rect x="8" y="8" width="5" height="5" rx="1.2" fill="currentColor"/></svg>
+          All
+        </button>
+        <button class="filter-btn" data-filter="pending">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.4"/><path d="M7 4v3.5l2 1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          Pending
+        </button>
+        <button class="filter-btn" data-filter="completed">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.4"/><path d="M4.5 7l2 2 3.5-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Completed
+        </button>
       </div>
 
       <!-- ── Task Status Summary ───────────────────────── -->
@@ -68,7 +108,6 @@
 
       <!-- ── Footer ────────────────────────────────────── -->
       <footer class="app-footer">
-        <span>Oasis Infobyte &nbsp;·&nbsp; Web Dev Level 2 Task 3</span>
       </footer>
 
     </div>

@@ -1,118 +1,204 @@
 /* ═══════════════════════════════════════════════════════════
    Login Authentication System – style.css
+   Premium Midnight Black + Neon Emerald + Electric Purple
    Oasis Infobyte Internship | Web Dev Level 2 | Task 4
    ═══════════════════════════════════════════════════════════ */
 
 /* ── 1. Custom Properties ───────────────────────────────── */
 :root {
-  /* Core palette */
-  --clr-primary:        #243447;   /* Deep Navy */
-  --clr-primary-dark:   #1a2736;   /* Darker Navy for hover */
-  --clr-primary-light:  #edf0f3;   /* Very light navy tint for subtle bg */
-  --clr-accent:         #829681;   /* Muted Sage Green */
+  /* Palette */
+  --clr-bg:          #050816;
+  --clr-bg-2:        #0B1020;
+  --clr-card:        #101A2C;
+  --clr-green:       #00E5A0;
+  --clr-green-dark:  #00b87e;
+  --clr-mint:        #35F5C0;
+  --clr-purple:      #A855F7;
+  --clr-purple-dark: #8b3de8;
+  --clr-pink:        #D946EF;
+  --clr-text:        #F8FAFC;
+  --clr-text-muted:  #94A3B8;
+  --clr-border:      #334155;
 
-  /* Surfaces */
-  --clr-bg:             #F7F5F0;   /* Warm Off-White */
-  --clr-surface:        #FFFFFF;   /* Pure White */
-  --clr-border:         #E7E5DF;   /* Soft Gray */
-  --clr-border-strong:  #d4d2cc;   /* Slightly stronger border */
+  /* Glows */
+  --glow-green:  0 0 20px rgba(0,229,160,0.35),
+                 0 0 50px rgba(0,229,160,0.12);
+  --glow-purple: 0 0 20px rgba(168,85,247,0.40),
+                 0 0 50px rgba(168,85,247,0.15);
 
-  /* Typography */
-  --clr-text:           #292D32;   /* Charcoal */
-  --clr-text-muted:     #777C83;   /* Muted Gray */
+  /* Shape */
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+  --radius-xl:  28px;
 
-  /* Alerts */
-  --clr-success-bg:     #f2f7f4;
-  --clr-success-text:   #3F7958;
-  --clr-success-border: #c3d9cc;
-
-  --clr-error-bg:       #fdf2f2;
-  --clr-error-text:     #B84C4C;
-  --clr-error-border:   #ecc8c8;
-
-  /* Shape & shadow */
-  --radius-sm:    4px;
-  --radius-md:    8px;
-  --radius-lg:    12px;
-
-  --shadow-card:  0 1px 2px rgba(36, 52, 71, 0.06),
-                  0 4px 12px rgba(36, 52, 71, 0.08);
-
-  --transition:   150ms ease;
+  --transition: 180ms ease;
 }
 
 /* ── 2. Reset ───────────────────────────────────────────── */
 *, *::before, *::after {
-  margin: 0;
-  padding: 0;
+  margin: 0; padding: 0;
   box-sizing: border-box;
 }
 
-html {
-  font-size: 16px;
-}
+html { font-size: 16px; }
 
 body {
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   background: var(--clr-bg);
   color: var(--clr-text);
   min-height: 100vh;
+  min-height: 100dvh;
   line-height: 1.6;
+  overflow-x: hidden;
 }
 
-a {
-  color: var(--clr-primary);
-  text-decoration: none;
+a { text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font-family: inherit; cursor: pointer; border: none; }
+
+/* ── 3. Background Orbs ─────────────────────────────────── */
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+  animation: orbFloat 10s ease-in-out infinite alternate;
 }
 
-a:hover {
-  text-decoration: underline;
+.auth-page--login   .orb-1 { width:500px; height:500px; background:radial-gradient(circle, rgba(0,229,160,0.20), transparent 65%); top:-150px; left:-150px; }
+.auth-page--login   .orb-2 { width:400px; height:400px; background:radial-gradient(circle, rgba(0,229,160,0.12), transparent 65%); bottom:-100px; right:-100px; animation-delay:-5s; }
+.auth-page--login   .orb-3 { width:300px; height:300px; background:radial-gradient(circle, rgba(53,245,192,0.08), transparent 65%); top:50%; left:50%; transform:translate(-50%,-50%); animation-delay:-3s; }
+
+.auth-page--register .orb-1 { width:500px; height:500px; background:radial-gradient(circle, rgba(168,85,247,0.22), transparent 65%); top:-150px; right:-150px; }
+.auth-page--register .orb-2 { width:400px; height:400px; background:radial-gradient(circle, rgba(217,70,239,0.14), transparent 65%); bottom:-100px; left:-100px; animation-delay:-5s; }
+.auth-page--register .orb-3 { width:280px; height:280px; background:radial-gradient(circle, rgba(168,85,247,0.08), transparent 65%); top:50%; left:50%; transform:translate(-50%,-50%); animation-delay:-2s; }
+
+.dashboard-page .orb-1 { width:500px; height:500px; background:radial-gradient(circle, rgba(0,229,160,0.14), transparent 65%); top:-150px; left:-100px; }
+.dashboard-page .orb-2 { width:350px; height:350px; background:radial-gradient(circle, rgba(168,85,247,0.10), transparent 65%); bottom:-80px; right:-80px; animation-delay:-4s; }
+
+@keyframes orbFloat {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(30px, -30px) scale(1.05); }
 }
 
-/* ── 3. Auth Wrapper ────────────────────────────────────── */
+/* ── 4. Auth Wrapper ────────────────────────────────────── */
 .auth-wrapper {
+  position: relative;
+  z-index: 1;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 32px 16px;
 }
 
-/* ── 4. Auth Card ───────────────────────────────────────── */
+/* ── 5. Auth Card ───────────────────────────────────────── */
 .auth-card {
-  background: var(--clr-surface);
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius-lg);
-  padding: 40px 36px 32px;
+  position: relative;
   width: 100%;
   max-width: 420px;
-  box-shadow: var(--shadow-card);
+  background: rgba(16, 26, 44, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: var(--radius-xl);
+  padding: 40px 36px 32px;
   text-align: center;
+  animation: cardUp 500ms cubic-bezier(0.22,1,0.36,1) both;
+
+  /* Gradient border via outline trick */
+  border: 1px solid transparent;
+  background-clip: padding-box;
 }
 
-/* ── 5. Auth Brand ──────────────────────────────────────── */
-.auth-brand {
-  font-size: 2.2rem;
-  line-height: 1;
-  margin-bottom: 14px;
+/* Gradient border pseudo */
+.auth-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
-/* ── 6. Auth Title & Subtitle ───────────────────────────── */
+.auth-card--login {
+  box-shadow: 0 0 0 1px rgba(0,229,160,0.20),
+              -6px 0 40px rgba(0,229,160,0.12),
+               6px 0 40px rgba(0,229,160,0.08),
+               0 24px 80px rgba(0,0,0,0.6);
+}
+.auth-card--login::before {
+  background: linear-gradient(135deg, var(--clr-green) 0%, rgba(0,229,160,0.2) 50%, rgba(53,245,192,0.1) 100%);
+}
+
+.auth-card--register {
+  box-shadow: 0 0 0 1px rgba(168,85,247,0.22),
+              -6px 0 40px rgba(168,85,247,0.14),
+               6px 0 40px rgba(217,70,239,0.08),
+               0 24px 80px rgba(0,0,0,0.6);
+}
+.auth-card--register::before {
+  background: linear-gradient(135deg, var(--clr-purple) 0%, rgba(168,85,247,0.2) 50%, rgba(217,70,239,0.1) 100%);
+}
+
+@keyframes cardUp {
+  from { opacity:0; transform: translateY(28px) scale(0.97); }
+  to   { opacity:1; transform: translateY(0)     scale(1);    }
+}
+
+/* ── 6. Auth Icon ───────────────────────────────────────── */
+.auth-icon {
+  width: 72px; height: 72px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  animation: iconFloat 4s ease-in-out infinite;
+}
+
+.auth-icon--login {
+  background: rgba(0,229,160,0.10);
+  border: 1px solid rgba(0,229,160,0.30);
+  box-shadow: var(--glow-green);
+}
+
+.auth-icon--register {
+  background: rgba(168,85,247,0.10);
+  border: 1px solid rgba(168,85,247,0.30);
+  box-shadow: var(--glow-purple);
+}
+
+@keyframes iconFloat {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-6px); }
+}
+
+/* ── 7. Titles ──────────────────────────────────────────── */
 .auth-title {
-  font-size: 1.35rem;
-  font-weight: 700;
+  font-size: 1.75rem;
+  font-weight: 800;
   color: var(--clr-text);
-  margin-bottom: 4px;
-  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
 }
 
 .auth-subtitle {
   font-size: 0.875rem;
   color: var(--clr-text-muted);
-  margin-bottom: 26px;
+  margin-bottom: 28px;
 }
 
-/* ── 7. Flash / Alert Messages ──────────────────────────── */
+.accent-green  { color: var(--clr-green); }
+.accent-purple { color: var(--clr-purple); }
+
+/* ── 8. Flash / Alert Messages ──────────────────────────── */
 .alert {
   border-radius: var(--radius-md);
   padding: 10px 14px;
@@ -120,144 +206,225 @@ a:hover {
   text-align: left;
   margin-bottom: 18px;
   border: 1px solid transparent;
+  animation: fadeIn 280ms ease both;
 }
 
 .alert--success {
-  background: var(--clr-success-bg);
-  color: var(--clr-success-text);
-  border-color: var(--clr-success-border);
+  background: rgba(0,229,160,0.08);
+  color: var(--clr-green);
+  border-color: rgba(0,229,160,0.25);
 }
 
 .alert--error {
-  background: var(--clr-error-bg);
-  color: var(--clr-error-text);
-  border-color: var(--clr-error-border);
+  background: rgba(239,68,68,0.08);
+  color: #f87171;
+  border-color: rgba(239,68,68,0.25);
 }
 
-/* ── 8. Form Groups ─────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+
+/* ── 9. Form Groups ─────────────────────────────────────── */
 .form-group {
   text-align: left;
   margin-bottom: 18px;
 }
 
 .form-group label {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--clr-text);
-  margin-bottom: 6px;
-  letter-spacing: 0.01em;
+  margin-bottom: 7px;
+  letter-spacing: 0.02em;
 }
 
-.form-group input {
-  width: 100%;
-  padding: 10px 13px;
-  border: 1px solid var(--clr-border-strong);
+.label-icon { color: var(--clr-text-muted); flex-shrink: 0; }
+
+/* Input wrapper — icon + field + eye toggle */
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  background: rgba(5,8,22,0.65);
+  border: 1px solid var(--clr-border);
   border-radius: var(--radius-md);
-  font-size: 0.925rem;
-  font-family: inherit;
-  color: var(--clr-text);
-  background: var(--clr-surface);
-  outline: none;
+  padding: 0 14px;
   transition: border-color var(--transition), box-shadow var(--transition);
 }
 
-.form-group input:focus {
-  border-color: var(--clr-accent);
-  box-shadow: 0 0 0 3px rgba(130, 150, 129, 0.15);
+.input-wrapper:focus-within {
+  border-color: var(--clr-green);
 }
 
-.form-group input::placeholder {
-  color: #b0aea8;
+.auth-card--register .input-wrapper:focus-within {
+  border-color: var(--clr-purple);
+  box-shadow: 0 0 0 3px rgba(168,85,247,0.12);
 }
 
-/* ── 9. Buttons ─────────────────────────────────────────── */
-.btn {
-  display: inline-block;
-  padding: 10px 22px;
-  border-radius: var(--radius-md);
-  font-size: 0.9rem;
-  font-weight: 600;
+.auth-card--login .input-wrapper:focus-within {
+  box-shadow: 0 0 0 3px rgba(0,229,160,0.12);
+}
+
+.input-icon {
+  color: var(--clr-text-muted);
+  flex-shrink: 0;
+  margin-right: 10px;
+}
+
+.input-wrapper input {
+  flex: 1;
+  padding: 11px 0;
+  background: transparent;
+  border: none;
+  /* Suppress ALL browser-native outlines — the wrapper handles focus visuals */
+  outline: none;
+  box-shadow: none;
+  /* Remove browser's default autofill blue/yellow background */
+  -webkit-box-shadow: 0 0 0 100px rgba(5,8,22,0.65) inset !important;
+  box-shadow: 0 0 0 100px rgba(5,8,22,0.65) inset !important;
+  font-size: 0.925rem;
   font-family: inherit;
+  color: var(--clr-text);
+  caret-color: var(--clr-green);
+  /* Prevent any residual outline on click */
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.auth-card--register .input-wrapper input {
+  caret-color: var(--clr-purple);
+}
+
+/* Autofill dark theme override */
+.input-wrapper input:-webkit-autofill,
+.input-wrapper input:-webkit-autofill:hover,
+.input-wrapper input:-webkit-autofill:focus,
+.input-wrapper input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 100px rgba(5,8,22,0.65) inset !important;
+  -webkit-text-fill-color: var(--clr-text) !important;
+  caret-color: var(--clr-green);
+  transition: background-color 9999s ease !important;
+}
+
+.input-wrapper input::placeholder { color: var(--clr-text-muted); }
+
+/* Password toggle */
+.toggle-pw {
+  background: none;
+  border: none;
+  padding: 4px;
+  color: var(--clr-text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  transition: color var(--transition);
+}
+.toggle-pw:hover { color: var(--clr-text); }
+
+/* ── 10. Buttons ────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 13px 24px;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  letter-spacing: 0.02em;
   cursor: pointer;
   border: none;
-  text-align: center;
+  margin-top: 8px;
   text-decoration: none;
-  transition: background var(--transition), opacity var(--transition),
-              border-color var(--transition), color var(--transition),
-              transform var(--transition), box-shadow var(--transition);
+  transition: transform var(--transition), box-shadow var(--transition),
+              opacity var(--transition), background var(--transition);
 }
 
-/* Primary – Deep Navy with white text */
-.btn--primary {
-  width: 100%;
-  background: var(--clr-primary);
-  color: #ffffff;
-  margin-top: 6px;
-  letter-spacing: 0.01em;
+/* Login button — emerald */
+.btn--login {
+  background: linear-gradient(135deg, var(--clr-green) 0%, var(--clr-mint) 100%);
+  color: #031a10;
 }
-
-.btn--primary:hover {
-  background: var(--clr-primary-dark);
+.btn--login:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow-green), 0 8px 24px rgba(0,0,0,0.3);
+  color: #031a10;
   text-decoration: none;
-  color: #ffffff;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(36, 52, 71, 0.18);
 }
+.btn--login:active { transform: translateY(1px); opacity: 0.88; }
 
-.btn--primary:active {
-  opacity: 0.90;
-  transform: translateY(0);
-  box-shadow: none;
+/* Register button — purple */
+.btn--register {
+  background: linear-gradient(135deg, var(--clr-purple) 0%, var(--clr-pink) 100%);
+  color: #fff;
 }
+.btn--register:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow-purple), 0 8px 24px rgba(0,0,0,0.3);
+  text-decoration: none;
+  color: #fff;
+}
+.btn--register:active { transform: translateY(1px); opacity: 0.88; }
 
-/* Outline – used for Logout in navbar */
+/* Outline — navbar logout */
 .btn--outline {
+  width: auto;
   background: transparent;
   color: var(--clr-text-muted);
-  border: 1px solid var(--clr-border-strong);
-  padding: 6px 16px;
-  font-size: 0.82rem;
-  width: auto;
+  border: 1px solid var(--clr-border);
+  padding: 7px 18px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  margin-top: 0;
 }
-
 .btn--outline:hover {
-  border-color: var(--clr-primary);
-  color: var(--clr-primary);
+  border-color: var(--clr-green);
+  color: var(--clr-green);
   text-decoration: none;
-  transform: translateY(-1px);
+  transform: none;
 }
 
-/* ── 10. Auth Footer Text ───────────────────────────────── */
+/* ── 11. Auth Footer ────────────────────────────────────── */
 .auth-footer-text {
   margin-top: 22px;
   font-size: 0.85rem;
   color: var(--clr-text-muted);
 }
 
-.auth-footer-text a {
-  color: var(--clr-accent);
-  font-weight: 600;
-}
+.auth-footer-text .accent-green  { font-weight: 700; }
+.auth-footer-text .accent-purple { font-weight: 700; }
+.auth-footer-text a:hover        { text-decoration: underline; }
 
-.auth-footer-text a:hover {
-  color: var(--clr-primary);
-}
-
-/* ── 11. Navbar ─────────────────────────────────────────── */
+/* ── 12. Navbar ─────────────────────────────────────────── */
 .navbar {
-  background: var(--clr-surface);
-  border-bottom: 1px solid var(--clr-border);
+  position: relative;
+  z-index: 1;
+  background: rgba(11,16,32,0.80);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(51,65,85,0.6);
   padding: 14px 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  animation: fadeIn 300ms ease both;
 }
 
 .navbar__brand {
-  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.05rem;
   font-weight: 700;
-  color: var(--clr-primary);
+  color: var(--clr-text);
   letter-spacing: -0.01em;
 }
 
@@ -272,153 +439,118 @@ a:hover {
   color: var(--clr-text-muted);
 }
 
-/* ── 12. Dashboard Wrapper ──────────────────────────────── */
+/* ── 13. Dashboard Wrapper ──────────────────────────────── */
 .dashboard-wrapper {
-  max-width: 600px;
+  position: relative;
+  z-index: 1;
+  max-width: 580px;
   margin: 52px auto;
   padding: 0 20px 60px;
 }
 
-/* ── 13. Dashboard Card ─────────────────────────────────── */
+/* ── 14. Dashboard Card ─────────────────────────────────── */
 .dashboard-card {
-  background: var(--clr-surface);
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius-lg);
-  padding: 40px 36px;
-  box-shadow: var(--shadow-card);
+  background: rgba(16, 26, 44, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0,229,160,0.18);
+  border-radius: var(--radius-xl);
+  padding: 44px 40px;
+  box-shadow: 0 0 0 1px rgba(0,229,160,0.08),
+              0 24px 80px rgba(0,0,0,0.5),
+              var(--glow-green);
+  animation: cardUp 450ms cubic-bezier(0.22,1,0.36,1) both;
+  animation-delay: 80ms;
 }
 
 .dashboard-card--welcome {
   text-align: center;
 }
 
+.dash-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+  animation: iconFloat 4s ease-in-out infinite;
+}
+
 .dashboard-card--welcome h1 {
-  font-size: 1.4rem;
-  font-weight: 700;
+  font-size: 1.6rem;
+  font-weight: 800;
   color: var(--clr-text);
   margin-bottom: 10px;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 .dashboard-card--welcome p {
   font-size: 0.95rem;
   color: var(--clr-text-muted);
-  line-height: 1.6;
 }
 
 .dashboard-card--welcome strong {
-  color: var(--clr-text);
+  color: var(--clr-green);
   font-weight: 600;
 }
 
-/* Sage green accent bar at top of welcome card */
-.dashboard-card--welcome::before {
-  content: '';
-  display: block;
-  width: 40px;
-  height: 3px;
-  background: var(--clr-accent);
-  border-radius: 2px;
-  margin: 0 auto 24px;
+/* Alerts inside dashboard */
+.dashboard-wrapper .alert {
+  animation: cardUp 320ms ease both;
+  margin-bottom: 16px;
 }
 
-/* ── 14. Focus Ring ─────────────────────────────────────── */
+/* ── 15. Focus Ring ─────────────────────────────────────── */
+/* Inputs inside .input-wrapper get focus visuals via the wrapper's
+   focus-within border+shadow. Applying a second outline on the
+   input element itself causes the duplicate purple rectangle.
+   Only apply focus-visible to buttons and links. */
 button:focus-visible,
-input:focus-visible,
 a:focus-visible {
-  outline: 2px solid var(--clr-accent);
+  outline: 2px solid var(--clr-green);
   outline-offset: 2px;
 }
 
-/* ── 15. Responsive ─────────────────────────────────────── */
+.auth-card--register button:focus-visible {
+  outline-color: var(--clr-purple);
+}
+
+/* Keyboard-only focus on standalone inputs (outside a wrapper) */
+input:not(.input-wrapper input):focus-visible {
+  outline: 2px solid var(--clr-green);
+  outline-offset: 2px;
+}
+
+/* ── 16. Staggered form-group entrance ──────────────────── */
+.form-group:nth-child(1) { animation: fadeUp 400ms ease both; animation-delay: 100ms; }
+.form-group:nth-child(2) { animation: fadeUp 400ms ease both; animation-delay: 180ms; }
+.form-group:nth-child(3) { animation: fadeUp 400ms ease both; animation-delay: 260ms; }
+.btn { animation: fadeUp 400ms ease both; animation-delay: 320ms; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(12px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+/* ── 17. Responsive ─────────────────────────────────────── */
 @media (max-width: 480px) {
   .auth-card {
     padding: 28px 20px 24px;
+    border-radius: var(--radius-lg);
   }
 
-  .navbar {
-    padding: 12px 18px;
-  }
+  .auth-title { font-size: 1.45rem; }
+  .navbar     { padding: 12px 18px; }
 
-  .dashboard-wrapper {
-    margin: 28px auto;
-  }
-
-  .dashboard-card {
-    padding: 28px 20px;
-  }
+  .dashboard-wrapper { margin: 24px auto; }
+  .dashboard-card    { padding: 28px 20px; border-radius: var(--radius-lg); }
 }
 
-/* ── 16. Keyframe Definitions ───────────────────────────── */
-
-/* Fade up: used for auth card and dashboard card entrance */
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Fade in: used for navbar, alerts */
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
-/* ── 17. Page & Component Entrance Animations ───────────── */
-
-/* Auth card — fade up on page load */
-.auth-card {
-  animation: fadeUp 380ms ease both;
-}
-
-/* Navbar — fade in on page load */
-.navbar {
-  animation: fadeIn 300ms ease both;
-}
-
-/* Dashboard card — fade up slightly after navbar */
-.dashboard-card {
-  animation: fadeUp 400ms ease both;
-  animation-delay: 80ms;
-}
-
-/* Dashboard wrapper alerts — fade up */
-.dashboard-wrapper .alert {
-  animation: fadeUp 320ms ease both;
-}
-
-/* Auth card alerts — fade in */
-.auth-card .alert {
-  animation: fadeIn 280ms ease both;
-}
-
-/* ── 18. Input Focus Transition ─────────────────────────── */
-/* Already handled in section 8 via transition property.    */
-/* Extending here for a smooth border + background shift.   */
-
-.form-group input {
-  transition: border-color 200ms ease,
-              box-shadow   200ms ease,
-              background   200ms ease;
-}
-
-.form-group input:focus {
-  background: #fdfcfb;  /* very subtle warm tint on focus */
-}
-
-/* ── 19. prefers-reduced-motion ─────────────────────────── */
-/* Disable all animations for users who prefer reduced motion */
+/* ── 18. prefers-reduced-motion ─────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration:   0.01ms !important;
-    animation-delay:      0ms    !important;
-    transition-duration:  0.01ms !important;
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay:    0ms    !important;
+    transition-duration:0.01ms !important;
   }
+  .bg-orb { animation: none; }
+  .auth-icon, .dash-icon { animation: none; }
 }
