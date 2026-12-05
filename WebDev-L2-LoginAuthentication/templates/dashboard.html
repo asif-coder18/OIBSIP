@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Login Auth</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <span class="navbar__brand">🔐 LoginAuth</span>
+    <div class="navbar__user">
+      <span class="navbar__username">{{ username }}</span>
+      <a href="{{ url_for('logout') }}" class="btn btn--outline">Logout</a>
+    </div>
+  </nav>
+
+  <div class="dashboard-wrapper">
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert--{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="dashboard-card dashboard-card--welcome">
+      <h1>Dashboard</h1>
+      <p>Welcome, <strong>{{ username }}</strong>. You are successfully logged in.</p>
+    </div>
+
+  </div>
+
+</body>
+</html>
