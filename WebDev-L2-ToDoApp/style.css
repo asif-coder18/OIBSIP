@@ -615,3 +615,15 @@ input:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ── Empty-input shake feedback ────────────────────────── */
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%,60% { transform: translateX(-5px); }
+  40%,80% { transform: translateX(5px); }
+}
+
+.shake {
+  animation: shake 0.35s ease;
+  border-color: #e74c3c !important;
+}

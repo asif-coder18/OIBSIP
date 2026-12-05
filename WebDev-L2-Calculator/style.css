@@ -476,3 +476,9 @@ button {
 
 /* ── 19. Keyboard flash ─────────────────────────────────── */
 /* Injected by script.js — preserved as-is */
+
+/* ── Keyboard flash feedback ────────────────────────────── */
+.kb-active {
+  filter: brightness(1.4) !important;
+  transform: translateY(1px) !important;
+}

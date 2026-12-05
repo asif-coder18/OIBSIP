@@ -1,18 +1,5 @@
 """
-app.py
-Login Authentication System
-Oasis Infobyte Internship | Web Dev Level 2 | Task 4
-
-Official checklist (9 items):
-  1. User registration with username/email and password
-  2. Password validation: min 8 characters, at least 1 number
-  3. Prevent duplicate username/email registration with error message
-  4. User login with username/email and password
-  5. Generic error message for incorrect credentials
-  6. Protect the dashboard with Flask session
-  7. Logout clears session and redirects to login
-  8. Hash passwords with Werkzeug — never store plain text
-  9. Server-side empty field validation
+app.py — Login Authentication System
 
 Routes:
   GET  /           → redirect to /login
@@ -56,7 +43,7 @@ def get_db():
 
 
 @app.teardown_appcontext
-def close_db(exception):
+def close_db(_):
     """Close the database connection after each request."""
     db = getattr(g, '_database', None)
     if db is not None:
@@ -101,11 +88,11 @@ def is_valid_email(email: str) -> bool:
     return bool(re.match(r'^[^@\s]+@[^@\s]+\.[^@\s]+$', email))
 
 
-def validate_password(password: str):
+def validate_password(password: str) -> str | None:
     """
     Return an error string if the password fails requirements,
     otherwise return None.
-    Official rules: at least 8 characters AND at least 1 digit.
+    Rules: at least 8 characters AND at least 1 digit.
     """
     if len(password) < 8:
         return 'Password must be at least 8 characters long.'

@@ -1,13 +1,12 @@
 /**
- * script.js
- * Calculator – Oasis Infobyte Internship | Web Dev Level 2 | Task 1
+ * script.js — Calculator
  *
  * Constraints:
- *   ✔  addEventListener() for every interaction — no inline onclick
- *   ✔  No eval() / no new Function()
- *   ✔  Correct operator precedence: × ÷ before + −
- *   ✔  Full expression accumulated; evaluated only when = is pressed
- *   ✔  Keyboard support (0–9, operators, Enter, Backspace, Escape, %)
+ *   - addEventListener() for all interactions (no inline onclick)
+ *   - No eval() / no new Function()
+ *   - Correct operator precedence: × ÷ before + −
+ *   - Full expression accumulated; evaluated only when = is pressed
+ *   - Keyboard support (0–9, operators, Enter, Backspace, Escape, %)
  */
 
 'use strict';
@@ -441,16 +440,6 @@ keypad.addEventListener('click', function (e) {
    EVENT LISTENERS  –  Keyboard
 ───────────────────────────────────────────────────────── */
 const KEY_MAP = {
-  '0': () => handleNumber('0'),
-  '1': () => handleNumber('1'),
-  '2': () => handleNumber('2'),
-  '3': () => handleNumber('3'),
-  '4': () => handleNumber('4'),
-  '5': () => handleNumber('5'),
-  '6': () => handleNumber('6'),
-  '7': () => handleNumber('7'),
-  '8': () => handleNumber('8'),
-  '9': () => handleNumber('9'),
   '.': () => handleDecimal(),
   ',': () => handleDecimal(),
   '+': () => handleOperator('+'),
@@ -469,6 +458,16 @@ const KEY_MAP = {
 
 document.addEventListener('keydown', function (e) {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+  // Single digit keys (0-9) are handled with a pattern check
+  // rather than 10 separate entries in KEY_MAP.
+  if (/^\d$/.test(e.key)) {
+    e.preventDefault();
+    handleNumber(e.key);
+    flashButton(e.key);
+    return;
+  }
+
   const handler = KEY_MAP[e.key];
   if (handler) {
     e.preventDefault();
@@ -496,13 +495,6 @@ function flashButton(key) {
   btn.classList.add('kb-active');
   setTimeout(() => btn.classList.remove('kb-active'), 120);
 }
-
-/* Inject kb-active flash style once */
-(function () {
-  const s = document.createElement('style');
-  s.textContent = `.kb-active{filter:brightness(1.4)!important;transform:translateY(1px)!important;}`;
-  document.head.appendChild(s);
-}());
 
 /* ─────────────────────────────────────────────────────────
    INIT
