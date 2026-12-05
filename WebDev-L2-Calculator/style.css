@@ -1,44 +1,59 @@
 /* ═══════════════════════════════════════════════════════════
-   Calculator – style.css  (Premium Neon Glassmorphism)
-   Oasis Infobyte Internship | Web Dev Level 2 | Task 1
-   Color Palette: #050505 · #121212 · #FF3038 · #00C878 · #FFF · #A0A0A0
+   Calculator – style.css  (Premium Black 3D Theme)
+   Color Palette: #080808 body · #1C1C1C buttons · #FFFFFF display
+                  #000000 display text · #FF3038 C · #FF1018 equals
    ═══════════════════════════════════════════════════════════ */
 
-/* ── 1. CSS Custom Properties ───────────────────────────── */
+/* ── 1. Custom Properties ───────────────────────────────── */
 :root {
   /* Core palette */
-  --clr-bg-primary:    #050505;
-  --clr-bg-secondary:  #121212;
-  --clr-red:           #FF3038;
-  --clr-red-dark:      #cc0008;
-  --clr-green:         #00C878;
-  --clr-green-dark:    #009a5c;
-  --clr-text:          #FFFFFF;
-  --clr-text-muted:    #A0A0A0;
+  --clr-body:        #080808;   /* matte black page background    */
+  --clr-shell:       #0F0F0F;   /* calculator body                */
+  --clr-keypad-bg:   #0A0A0A;   /* keypad area                    */
+  --clr-btn:         #1C1C1C;   /* standard button face           */
+  --clr-btn-hover:   #262626;   /* button hover                   */
+  --clr-btn-active:  #141414;   /* button pressed                 */
+  --clr-display-bg:  #FFFFFF;   /* display — solid white          */
+  --clr-display-txt: #000000;   /* display text — solid black     */
+  --clr-display-exp: #555555;   /* expression row — dark grey     */
+  --clr-text:        #FFFFFF;   /* button labels                  */
+  --clr-red:         #FF3038;   /* C button text, border          */
+  --clr-eq:          #FF1018;   /* equals button                  */
+  --clr-eq-hover:    #E0000E;
+  --clr-eq-active:   #BB000C;
 
-  /* Derived */
-  --clr-btn-num:       #1a1a1a;
-  --clr-btn-num-hover: #242424;
-  --clr-btn-fn:        #161616;
-  --clr-btn-fn-hover:  #202020;
+  /* Sizing */
+  --calc-width:  380px;
+  --calc-radius: 24px;
+  --btn-radius:  16px;
+  --gap:         10px;
 
-  /* Calculator sizing */
-  --calc-width:        380px;
-  --calc-radius:       32px;
-  --btn-radius:        18px;
-  --gap:               10px;
+  /* 3D shadow stack for buttons */
+  --btn-shadow:
+    /* outer drop shadow — depth */
+    0 6px 0 rgba(0,0,0,0.70),
+    /* ambient soft shadow */
+    0 8px 16px rgba(0,0,0,0.60),
+    /* inner top highlight — gloss */
+    inset 0 1px 0 rgba(255,255,255,0.10),
+    /* inner bottom rim — dark edge */
+    inset 0 -2px 0 rgba(0,0,0,0.50);
 
-  /* Glow intensities */
-  --glow-red:   0 0 18px rgba(255, 48, 56, 0.55),
-                0 0 40px rgba(255, 48, 56, 0.20);
-  --glow-green: 0 0 18px rgba(0, 200, 120, 0.55),
-                0 0 40px rgba(0, 200, 120, 0.20);
-  --glow-eq:    0 0 24px rgba(255, 48, 56, 0.70),
-                0 0 50px rgba(255, 48, 56, 0.30);
+  --btn-shadow-hover:
+    0 8px 0 rgba(0,0,0,0.70),
+    0 10px 20px rgba(0,0,0,0.60),
+    inset 0 1px 0 rgba(255,255,255,0.14),
+    inset 0 -2px 0 rgba(0,0,0,0.50);
 
-  /* Transitions */
+  /* Pressed: shadow collapses to simulate depth loss */
+  --btn-shadow-active:
+    0 2px 0 rgba(0,0,0,0.70),
+    0 3px 6px rgba(0,0,0,0.50),
+    inset 0 2px 4px rgba(0,0,0,0.60),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+
   --trans-btn:  160ms ease;
-  --trans-disp: 220ms ease;
+  --trans-disp: 200ms ease;
 }
 
 /* ── 2. Reset ───────────────────────────────────────────── */
@@ -55,7 +70,7 @@ html {
 
 body {
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  background-color: var(--clr-bg-primary);
+  background: var(--clr-body);
   color: var(--clr-text);
   min-height: 100vh;
   min-height: 100dvh;
@@ -80,156 +95,75 @@ button {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px 16px 12px;
+  padding: 24px 16px;
   overflow: hidden;
 }
 
-/* ── 4. Background Neon Glows ───────────────────────────── */
-.bg-glow {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(100px);
-  pointer-events: none;
-  z-index: 0;
-}
+/* Background glow divs are hidden in this theme */
+.bg-glow { display: none; }
 
-.glow-red {
-  width: 480px;
-  height: 480px;
-  background: radial-gradient(circle, rgba(255,48,56,0.28), transparent 65%);
-  top: -160px;
-  left: -120px;
-}
-
-.glow-green {
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(0,200,120,0.22), transparent 65%);
-  bottom: -80px;
-  right: -100px;
-}
-
-/* ── 5. Calculator Shell (Glassmorphism) ────────────────── */
+/* ── 4. Calculator Shell ────────────────────────────────── */
 .calculator {
   position: relative;
   z-index: 1;
   width: var(--calc-width);
   max-width: 100%;
-
-  /* Glass background */
-  background: rgba(14, 14, 14, 0.82);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-
+  background: var(--clr-shell);
   border-radius: var(--calc-radius);
   overflow: hidden;
 
-  /* Gradient border: red left → green right */
-  border: 1.5px solid transparent;
-  background-clip: padding-box;
-
-  /* Multi-layer shell glow */
+  /* Matte black physical body shadow */
   box-shadow:
-    /* Red left edge glow */
-    -6px 0 32px rgba(255, 48, 56, 0.35),
-    /* Green right edge glow */
-     6px 0 32px rgba(0, 200, 120, 0.25),
-    /* General depth */
-     0 24px 80px rgba(0, 0, 0, 0.75),
-    /* Inner top highlight */
-     inset 0 1px 0 rgba(255,255,255,0.05);
+    0 2px 0 rgba(255,255,255,0.04) inset,  /* top edge highlight */
+    0 24px 60px rgba(0,0,0,0.90),
+    0 4px 8px  rgba(0,0,0,0.60);
+
+  /* Thin dark border mimicking the plastic edge */
+  border: 1px solid rgba(255,255,255,0.06);
 }
 
-/* Gradient border via pseudo-element */
-.calculator::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: linear-gradient(
-    135deg,
-    var(--clr-red)   0%,
-    rgba(255,48,56,0.3) 30%,
-    rgba(0,200,120,0.3) 70%,
-    var(--clr-green) 100%
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: destination-out;
-  mask-composite: exclude;
-  pointer-events: none;
-  z-index: 2;
-}
-
-/* ── 6. Display Section ─────────────────────────────────── */
+/* ── 5. Display ─────────────────────────────────────────── */
 .display {
   position: relative;
-  padding: 20px 22px 16px;
+  padding: 20px 22px 18px;
   min-height: 150px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   align-items: flex-end;
   overflow: hidden;
-  background: rgba(10, 10, 10, 0.60);
-  border-bottom: 1px solid rgba(255,255,255,0.05);
+
+  /* Pure solid white — no gradients */
+  background: var(--clr-display-bg);
+
+  /* Inset bezel effect to match physical display recess */
+  box-shadow:
+    inset 0 2px 8px rgba(0,0,0,0.20),
+    inset 0 1px 3px rgba(0,0,0,0.12);
+
+  border-radius: 14px;
+  margin: 14px 14px 0;
+
   user-select: none;
 }
 
-/* Decorative SVG waves */
-.display__waves {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 80px;
-  pointer-events: none;
-  z-index: 0;
-}
+/* Hide the decorative wave SVG */
+.display__waves { display: none; }
 
-.display__waves svg {
-  width: 100%;
-  height: 100%;
-}
-
-/* Subtle top-left red neon corner */
-.display::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0;
-  width: 180px; height: 100px;
-  background: radial-gradient(ellipse at top left,
-    rgba(255,48,56,0.18) 0%,
-    transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Subtle top-right green neon corner */
-.display::after {
-  content: '';
-  position: absolute;
-  top: 0; right: 0;
-  width: 160px; height: 90px;
-  background: radial-gradient(ellipse at top right,
-    rgba(0,200,120,0.14) 0%,
-    transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-}
+/* Remove the neon corner pseudo-elements */
+.display::before,
+.display::after { display: none; }
 
 .display__expression {
   position: relative;
   z-index: 1;
   font-size: 0.85rem;
-  color: var(--clr-text-muted);
+  color: var(--clr-display-exp);
   min-height: 1.3em;
   word-break: break-all;
   text-align: right;
   transition: color var(--trans-disp);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   margin-bottom: 4px;
 }
 
@@ -237,15 +171,14 @@ button {
   position: relative;
   z-index: 1;
   font-size: 3.4rem;
-  font-weight: 300;
-  color: var(--clr-text);
+  font-weight: 400;
+  color: var(--clr-display-txt);
   word-break: break-all;
   text-align: right;
   line-height: 1.1;
   letter-spacing: -0.02em;
   transition: font-size var(--trans-disp), color var(--trans-disp);
-  /* Subtle text glow */
-  text-shadow: 0 0 20px rgba(255,255,255,0.12);
+  text-shadow: none;
 }
 
 /* Dynamic font scaling */
@@ -254,19 +187,19 @@ button {
 .display__result.error  {
   color: var(--clr-red);
   font-size: 1.6rem;
-  text-shadow: 0 0 16px rgba(255,48,56,0.5);
+  text-shadow: none;
 }
 
-/* ── 7. Keypad Grid ─────────────────────────────────────── */
+/* ── 6. Keypad Grid ─────────────────────────────────────── */
 .keypad {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: var(--gap);
   padding: 14px;
-  background: var(--clr-bg-secondary);
+  background: var(--clr-keypad-bg);
 }
 
-/* ── 8. Button Base ─────────────────────────────────────── */
+/* ── 7. Button Base — 3D raised style ──────────────────── */
 .btn {
   position: relative;
   display: flex;
@@ -277,16 +210,36 @@ button {
   font-size: 1.4rem;
   font-weight: 500;
   letter-spacing: 0.01em;
+  color: var(--clr-text);
+  background: var(--clr-btn);
+  box-shadow: var(--btn-shadow);
+  border: 1px solid rgba(255,255,255,0.05);
+  /* Translate up by half the drop-shadow depth to sit naturally */
+  transform: translateY(0px);
   transition:
     background-color var(--trans-btn),
-    transform       var(--trans-btn),
-    box-shadow      var(--trans-btn);
+    transform        var(--trans-btn),
+    box-shadow       var(--trans-btn);
   overflow: hidden;
-  /* Inner top-edge highlight */
-  border-top: 1px solid rgba(255,255,255,0.07);
 }
 
-/* Pressed ripple overlay */
+/* Glossy top-surface sheen */
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 45%;
+  border-radius: var(--btn-radius) var(--btn-radius) 60% 60% / var(--btn-radius) var(--btn-radius) 40% 40%;
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.09) 0%,
+    rgba(255,255,255,0.00) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Ripple flash on active */
 .btn::after {
   content: '';
   position: absolute;
@@ -294,191 +247,186 @@ button {
   background: rgba(255,255,255,0);
   border-radius: inherit;
   transition: background var(--trans-btn);
+  z-index: 2;
 }
-.btn:active::after { background: rgba(255,255,255,0.06); }
 
-.btn:hover  { transform: translateY(-2px); }
-.btn:active { transform: translateY(1px); }
+.btn:hover {
+  background: var(--clr-btn-hover);
+  box-shadow: var(--btn-shadow-hover);
+  transform: translateY(-1px);
+}
 
-/* ── 9. Number Buttons ──────────────────────────────────── */
+.btn:active {
+  background: var(--clr-btn-active);
+  box-shadow: var(--btn-shadow-active);
+  transform: translateY(4px);   /* presses down */
+}
+
+.btn:active::after {
+  background: rgba(255,255,255,0.04);
+}
+
+/* ── 8. Number Buttons ──────────────────────────────────── */
 .btn--num {
-  background: var(--clr-btn-num);
+  background: var(--clr-btn);
   color: var(--clr-text);
-  box-shadow:
-    0 4px 12px rgba(0,0,0,0.5),
-    inset 0 1px 0 rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.05);
 }
-.btn--num:hover {
-  background: var(--clr-btn-num-hover);
-  box-shadow:
-    0 6px 20px rgba(0,0,0,0.5),
-    inset 0 1px 0 rgba(255,255,255,0.08);
-}
-.btn--num:active { background: #2a2a2a; }
+.btn--num:hover  { background: var(--clr-btn-hover); }
+.btn--num:active { background: var(--clr-btn-active); }
 
-/* Zero spans 2 columns, left-aligned text */
+/* Zero spans 2 columns, text left-aligned */
 .btn--zero {
   grid-column: span 2;
   justify-content: flex-start;
   padding-left: 28px;
 }
 
-/* ── 10. Function Buttons (C, ⌫, %) ────────────────────── */
+/* ── 9. Function Buttons (⌫, %) ─────────────────────────── */
 .btn--fn {
-  background: var(--clr-btn-fn);
+  background: var(--clr-btn);
   color: var(--clr-text);
   font-size: 1.1rem;
-  box-shadow:
-    0 4px 12px rgba(0,0,0,0.5),
-    inset 0 1px 0 rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.04);
 }
-.btn--fn:hover  { background: var(--clr-btn-fn-hover); }
-.btn--fn:active { background: #252525; }
+.btn--fn:hover  { background: var(--clr-btn-hover); }
+.btn--fn:active { background: var(--clr-btn-active); }
 
-/* C button — red text with subtle red accent */
-.btn--clear {
-  color: var(--clr-red);
-  text-shadow: 0 0 12px rgba(255,48,56,0.6);
-  font-weight: 700;
-  font-size: 1.3rem;
-}
-.btn--clear:hover {
-  background: rgba(255,48,56,0.10);
-  box-shadow:
-    0 4px 12px rgba(0,0,0,0.5),
-    0 0 10px rgba(255,48,56,0.15);
-}
-
-/* SVG icon inside backspace button */
+/* SVG icon inside backspace */
 .btn--fn svg {
   width: 22px;
   height: 18px;
   color: var(--clr-text);
   flex-shrink: 0;
+  position: relative;
+  z-index: 3;
 }
 
-/* ── 11. Operator Buttons ───────────────────────────────── */
+/* C button — red text, same dark body */
+.btn--clear {
+  color: var(--clr-red);
+  font-weight: 700;
+  font-size: 1.3rem;
+  text-shadow: none;
+}
+.btn--clear:hover  { background: var(--clr-btn-hover); }
+.btn--clear:active { background: var(--clr-btn-active); }
+
+/* ── 10. Operator Buttons ───────────────────────────────── */
+/* Match the reference: same dark charcoal as number buttons */
 .btn--op {
-  background: rgba(0, 90, 50, 0.75);
+  background: var(--clr-btn);
   color: var(--clr-text);
   font-size: 1.5rem;
-  border: 1px solid rgba(0, 200, 120, 0.25);
-  box-shadow:
-    0 4px 14px rgba(0,0,0,0.5),
-    0 0 10px rgba(0,200,120,0.15),
-    inset 0 1px 0 rgba(0,200,120,0.12);
+  border: 1px solid rgba(255,255,255,0.05);
+  box-shadow: var(--btn-shadow);
 }
 .btn--op:hover {
-  background: rgba(0, 110, 60, 0.90);
-  box-shadow: var(--glow-green),
-              0 4px 14px rgba(0,0,0,0.5);
-  border-color: rgba(0,200,120,0.5);
+  background: var(--clr-btn-hover);
+  box-shadow: var(--btn-shadow-hover);
+  transform: translateY(-1px);
 }
 .btn--op:active {
-  background: rgba(0, 80, 44, 0.90);
-  transform: translateY(1px);
+  background: var(--clr-btn-active);
+  box-shadow: var(--btn-shadow-active);
+  transform: translateY(4px);
 }
 
-/* Selected operator state */
+/* Selected operator — slight brightness lift only */
 .btn--op.is-selected {
-  background: rgba(0, 150, 85, 0.85);
-  border-color: var(--clr-green);
-  box-shadow: var(--glow-green),
-              inset 0 0 12px rgba(0,200,120,0.15);
+  background: #282828;
+  box-shadow: var(--btn-shadow),
+              inset 0 0 0 1px rgba(255,255,255,0.12);
 }
 
-/* ── 12. Equals Button ──────────────────────────────────── */
+/* ── 11. Equals Button — bright red ─────────────────────── */
 .btn--eq {
-  background: linear-gradient(145deg, #FF3038 0%, #cc0008 100%);
+  background: var(--clr-eq);
   color: #fff;
   font-size: 1.6rem;
-  font-weight: 600;
-  border: 1px solid rgba(255,48,56,0.5);
-  box-shadow: var(--glow-eq),
-              0 4px 14px rgba(0,0,0,0.5),
-              inset 0 1px 0 rgba(255,120,120,0.25);
+  font-weight: 700;
+  border: 1px solid rgba(255,255,255,0.10);
+  box-shadow:
+    0 6px 0 rgba(140,0,0,0.80),
+    0 8px 16px rgba(255,16,24,0.40),
+    inset 0 1px 0 rgba(255,180,180,0.25),
+    inset 0 -2px 0 rgba(0,0,0,0.30);
 }
 .btn--eq:hover {
-  background: linear-gradient(145deg, #ff5058 0%, #e0000a 100%);
-  box-shadow: var(--glow-eq),
-              0 8px 28px rgba(255,48,56,0.5);
+  background: var(--clr-eq-hover);
+  box-shadow:
+    0 8px 0 rgba(140,0,0,0.80),
+    0 10px 20px rgba(255,16,24,0.50),
+    inset 0 1px 0 rgba(255,180,180,0.25),
+    inset 0 -2px 0 rgba(0,0,0,0.30);
+  transform: translateY(-1px);
 }
 .btn--eq:active {
-  background: linear-gradient(145deg, #cc0008 0%, #990005 100%);
-  transform: translateY(1px);
-  box-shadow: 0 0 12px rgba(255,48,56,0.4);
+  background: var(--clr-eq-active);
+  box-shadow:
+    0 2px 0 rgba(140,0,0,0.80),
+    0 3px 8px rgba(255,16,24,0.30),
+    inset 0 2px 4px rgba(0,0,0,0.40);
+  transform: translateY(4px);
 }
 
-/* ── 13. Keyboard Focus Ring ────────────────────────────── */
+/* ── 12. Keyboard Focus Ring ────────────────────────────── */
 .btn:focus-visible {
-  outline: 2px solid var(--clr-green);
+  outline: 2px solid rgba(255,255,255,0.40);
   outline-offset: 2px;
 }
 
-/* ── 14. Footer ─────────────────────────────────────────── */
-.page-footer {
-  position: relative;
-  z-index: 1;
-  padding: 14px;
-  font-size: 0.70rem;
-  color: rgba(255,255,255,0.15);
-  letter-spacing: 0.05em;
-  text-align: center;
+/* ── 13. Keyboard flash ─────────────────────────────────── */
+.kb-active {
+  filter: brightness(1.3) !important;
+  transform: translateY(4px) !important;
+  box-shadow: var(--btn-shadow-active) !important;
 }
 
-/* ── 15. Responsive — Mobile (≤ 400px) ─────────────────── */
+/* ── 14. Responsive — Mobile (≤ 400px) ─────────────────── */
 @media (max-width: 400px) {
   :root {
-    --calc-width:  100%;
-    --btn-radius:  14px;
-    --gap:         8px;
+    --calc-width: 100%;
+    --btn-radius: 13px;
+    --gap:        8px;
   }
 
   .page-wrapper { padding: 0; }
 
   .calculator {
     border-radius: 0;
-    border-left: none;
+    border-left:  none;
     border-right: none;
   }
 
-  .calculator::before { border-radius: 0; }
+  .display {
+    margin: 10px 10px 0;
+    border-radius: 10px;
+  }
 
-  .btn { height: 62px; font-size: 1.25rem; }
-  .btn--op, .btn--eq { font-size: 1.35rem; }
+  .btn       { height: 62px; font-size: 1.25rem; }
+  .btn--op,
+  .btn--eq   { font-size: 1.35rem; }
   .display__result { font-size: 2.8rem; }
-  .display { padding: 18px 18px 14px; min-height: 130px; }
-  .keypad  { padding: 10px; }
+  .display   { padding: 16px 16px 14px; min-height: 120px; }
+  .keypad    { padding: 10px; }
   .btn--zero { padding-left: 20px; }
 }
 
-/* ── 16. Very small screens (≤ 320px) ──────────────────── */
+/* ── 15. Very small screens (≤ 320px) ──────────────────── */
 @media (max-width: 320px) {
   :root { --gap: 6px; }
   .btn { height: 54px; font-size: 1.1rem; }
   .display__result { font-size: 2.2rem; }
 }
 
-/* ── 17. Tablet / Desktop (≥ 480px) ────────────────────── */
+/* ── 16. Tablet / Desktop (≥ 480px) ────────────────────── */
 @media (min-width: 480px) {
   :root { --calc-width: 400px; }
   .btn { height: 76px; }
 }
 
-/* ── 18. Landscape small screens ───────────────────────── */
+/* ── 17. Landscape small screens ───────────────────────── */
 @media (max-height: 640px) and (orientation: landscape) {
   .btn { height: 54px; }
-  .display { min-height: 100px; padding: 14px 18px 10px; }
+  .display { min-height: 90px; padding: 14px 18px 10px; }
   .display__result { font-size: 2.2rem; }
-}
-
-/* ── 19. Keyboard flash ─────────────────────────────────── */
-/* Injected by script.js — preserved as-is */
-
-/* ── Keyboard flash feedback ────────────────────────────── */
-.kb-active {
-  filter: brightness(1.4) !important;
-  transform: translateY(1px) !important;
 }
