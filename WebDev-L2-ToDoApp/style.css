@@ -1,200 +1,440 @@
-* {
+/* ═══════════════════════════════════════════════════════════
+   To-Do App – style.css
+   Oasis Infobyte Internship | Web Dev Level 2 | Task 3
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── 1. Custom Properties ───────────────────────────────── */
+:root {
+  /* Blue accent palette */
+  --clr-primary:        #2563eb;
+  --clr-primary-dark:   #1d4ed8;
+  --clr-primary-light:  #eff6ff;
+  --clr-primary-muted:  #93c5fd;
+
+  /* Neutral surface */
+  --clr-bg:             #f8f9fa;
+  --clr-surface:        #ffffff;
+  --clr-border:         #e2e6ea;
+  --clr-border-strong:  #ced4da;
+
+  /* Typography */
+  --clr-text:           #1a1a2e;
+  --clr-text-muted:     #6c757d;
+  --clr-text-done:      #adb5bd;
+
+  /* Danger */
+  --clr-danger:         #dc3545;
+  --clr-danger-light:   #fff5f5;
+  --clr-danger-hover:   #c82333;
+
+  /* Radii */
+  --radius-sm:   4px;
+  --radius-md:   6px;
+  --radius-lg:   10px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.08), 0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadow-modal:0 8px 32px rgba(0, 0, 0, 0.14);
+
+  --transition: 140ms ease;
+}
+
+/* ── 2. Reset ───────────────────────────────────────────── */
+*, *::before, *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html { font-size: 16px; }
+
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--clr-bg);
+  color: var(--clr-text);
   min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 40px 16px;
+  padding: 40px 16px 56px;
 }
 
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+ul { list-style: none; }
+
+/* ── 3. App Shell ───────────────────────────────────────── */
 .app {
-  background: #fff;
-  border-radius: 16px;
+  background: var(--clr-surface);
+  border-radius: var(--radius-lg);
   width: 100%;
-  max-width: 480px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 540px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--clr-border);
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
-header {
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  color: white;
-  padding: 28px 24px 20px;
+/* ── 4. Header ──────────────────────────────────────────── */
+.app-header {
+  padding: 24px 28px 20px;
+  border-bottom: 1px solid var(--clr-border);
+  background: var(--clr-surface);
 }
 
-header h1 {
-  font-size: 1.8rem;
+.app-header h1 {
+  font-size: 1.35rem;
   font-weight: 700;
+  color: var(--clr-text);
+  letter-spacing: -0.01em;
 }
 
 .date {
-  font-size: 0.85rem;
-  opacity: 0.85;
-  margin-top: 4px;
+  font-size: 0.80rem;
+  color: var(--clr-text-muted);
+  margin-top: 3px;
 }
 
+/* ── 5. Input Section ───────────────────────────────────── */
 .input-section {
   display: flex;
-  padding: 20px 24px;
   gap: 10px;
-  border-bottom: 1px solid #f0f0f0;
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--clr-border);
 }
 
 #task-input {
   flex: 1;
-  padding: 10px 14px;
-  border: 2px solid #e0e0e0;
-  border-radius: 8px;
-  font-size: 0.95rem;
+  padding: 9px 13px;
+  border: 1px solid var(--clr-border-strong);
+  border-radius: var(--radius-md);
+  font-size: 0.925rem;
+  color: var(--clr-text);
+  background: var(--clr-surface);
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--transition), box-shadow var(--transition);
 }
 
 #task-input:focus {
-  border-color: #667eea;
+  border-color: var(--clr-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+#task-input::placeholder {
+  color: var(--clr-text-muted);
 }
 
 #add-btn {
-  padding: 10px 20px;
-  background: #667eea;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 0.95rem;
+  padding: 9px 20px;
+  background: var(--clr-primary);
+  color: #fff;
+  border-radius: var(--radius-md);
+  font-size: 0.90rem;
   font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s;
+  letter-spacing: 0.01em;
+  transition: background var(--transition);
+  white-space: nowrap;
 }
 
-#add-btn:hover {
-  background: #5a6fd8;
-}
+#add-btn:hover  { background: var(--clr-primary-dark); }
+#add-btn:active { opacity: 0.90; }
 
-.filters {
+/* ── 6. Filter Bar ──────────────────────────────────────── */
+.filter-bar {
   display: flex;
-  padding: 12px 24px;
-  gap: 8px;
-  border-bottom: 1px solid #f0f0f0;
+  gap: 6px;
+  padding: 12px 28px;
+  border-bottom: 1px solid var(--clr-border);
 }
 
 .filter-btn {
-  padding: 6px 16px;
-  border: 2px solid #e0e0e0;
-  border-radius: 20px;
+  padding: 5px 16px;
+  border: 1px solid var(--clr-border-strong);
+  border-radius: var(--radius-sm);
   background: transparent;
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition: all 0.2s;
-  color: #666;
-}
-
-.filter-btn.active {
-  background: #667eea;
-  border-color: #667eea;
-  color: white;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--clr-text-muted);
+  transition: all var(--transition);
 }
 
 .filter-btn:hover:not(.active) {
-  border-color: #667eea;
-  color: #667eea;
+  border-color: var(--clr-primary);
+  color: var(--clr-primary);
+  background: var(--clr-primary-light);
 }
 
+.filter-btn.active {
+  background: var(--clr-primary);
+  border-color: var(--clr-primary);
+  color: #fff;
+}
+
+/* ── 7. Status Bar ──────────────────────────────────────── */
+.status-bar {
+  padding: 7px 28px;
+  border-bottom: 1px solid var(--clr-border);
+  background: var(--clr-bg);
+}
+
+#status-text {
+  font-size: 0.775rem;
+  color: var(--clr-text-muted);
+  letter-spacing: 0.01em;
+}
+
+/* ── 8. Task List ───────────────────────────────────────── */
 #task-list {
-  list-style: none;
+  padding: 4px 0;
   min-height: 60px;
-  max-height: 360px;
+  max-height: 400px;
   overflow-y: auto;
-  padding: 8px 0;
 }
 
-#task-list:empty::after {
-  content: 'No tasks here!';
-  display: block;
+.empty-msg {
+  display: none;
   text-align: center;
-  color: #ccc;
-  padding: 24px;
-  font-size: 0.95rem;
+  color: var(--clr-text-muted);
+  font-size: 0.875rem;
+  padding: 36px 24px;
 }
 
+.empty-msg.visible {
+  display: block;
+}
+
+/* ── 9. Task Item ───────────────────────────────────────── */
 .task-item {
   display: flex;
   align-items: center;
-  padding: 12px 24px;
   gap: 12px;
-  border-bottom: 1px solid #f8f8f8;
-  transition: background 0.15s;
+  padding: 12px 28px;
+  border-bottom: 1px solid var(--clr-border);
+  transition: background var(--transition);
 }
 
-.task-item:hover {
-  background: #fafafa;
-}
+.task-item:last-child { border-bottom: none; }
 
+.task-item:hover { background: #fbfcfd; }
+
+/* Checkbox */
 .task-item input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  accent-color: #667eea;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--clr-primary);
   cursor: pointer;
   flex-shrink: 0;
 }
 
+/* Task text */
 .task-text {
   flex: 1;
-  font-size: 0.95rem;
-  color: #333;
+  font-size: 0.925rem;
+  color: var(--clr-text);
   word-break: break-word;
+  line-height: 1.5;
 }
 
+/* Completed state */
 .task-item.completed .task-text {
   text-decoration: line-through;
-  color: #aaa;
+  color: var(--clr-text-done);
 }
 
+.task-item.completed input[type="checkbox"] {
+  opacity: 0.55;
+}
+
+/* ── 10. Task Action Buttons ────────────────────────────── */
+.task-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+  /* hidden by default; shown on row hover or focus */
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.task-item:hover .task-actions,
+.task-item:focus-within .task-actions {
+  opacity: 1;
+}
+
+.edit-btn,
 .delete-btn {
-  background: none;
-  border: none;
-  color: #ccc;
-  font-size: 1.2rem;
-  cursor: pointer;
-  padding: 2px 6px;
-  border-radius: 4px;
-  transition: color 0.2s;
-  line-height: 1;
+  padding: 4px 10px;
+  font-size: 0.775rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition), color var(--transition),
+              border-color var(--transition);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* Edit — outlined blue */
+.edit-btn {
+  background: transparent;
+  color: var(--clr-primary);
+  border: 1px solid var(--clr-primary-muted);
+}
+
+.edit-btn:hover {
+  background: var(--clr-primary-light);
+  border-color: var(--clr-primary);
+}
+
+/* Delete — outlined red */
+.delete-btn {
+  background: transparent;
+  color: var(--clr-danger);
+  border: 1px solid #f5c6cb;
 }
 
 .delete-btn:hover {
-  color: #e74c3c;
+  background: var(--clr-danger-light);
+  border-color: var(--clr-danger);
 }
 
-.app-footer {
+/* ── 11. Edit Modal ─────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 20, 0.35);
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 14px 24px;
-  border-top: 1px solid #f0f0f0;
-  background: #fafafa;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
 }
 
-#task-count {
-  font-size: 0.85rem;
-  color: #888;
+.modal-overlay[hidden] { display: none; }
+
+.modal {
+  background: var(--clr-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--clr-border);
+  padding: 28px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: var(--shadow-modal);
 }
 
-.clear-btn {
-  background: none;
-  border: none;
-  font-size: 0.85rem;
-  color: #aaa;
-  cursor: pointer;
-  transition: color 0.2s;
+.modal h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--clr-text);
+  margin-bottom: 14px;
 }
 
-.clear-btn:hover {
-  color: #e74c3c;
+#edit-input {
+  width: 100%;
+  padding: 9px 13px;
+  border: 1px solid var(--clr-border-strong);
+  border-radius: var(--radius-md);
+  font-size: 0.925rem;
+  color: var(--clr-text);
+  background: var(--clr-surface);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  margin-bottom: 18px;
+}
+
+#edit-input:focus {
+  border-color: var(--clr-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+#modal-save-btn {
+  padding: 8px 22px;
+  background: var(--clr-primary);
+  color: #fff;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background var(--transition);
+}
+
+#modal-save-btn:hover { background: var(--clr-primary-dark); }
+
+.btn-secondary {
+  padding: 8px 18px;
+  background: var(--clr-surface);
+  color: var(--clr-text-muted);
+  border: 1px solid var(--clr-border-strong);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.btn-secondary:hover {
+  border-color: var(--clr-primary);
+  color: var(--clr-primary);
+}
+
+/* ── 12. Footer ─────────────────────────────────────────── */
+.app-footer {
+  padding: 11px 28px;
+  border-top: 1px solid var(--clr-border);
+  font-size: 0.72rem;
+  color: var(--clr-text-muted);
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+/* ── 13. Focus Ring ─────────────────────────────────────── */
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--clr-primary);
+  outline-offset: 2px;
+}
+
+/* ── 14. Scrollbar ──────────────────────────────────────── */
+#task-list::-webkit-scrollbar { width: 4px; }
+#task-list::-webkit-scrollbar-track { background: transparent; }
+#task-list::-webkit-scrollbar-thumb {
+  background: var(--clr-border-strong);
+  border-radius: 4px;
+}
+
+/* ── 15. Responsive ─────────────────────────────────────── */
+@media (max-width: 480px) {
+  body { padding: 0; align-items: stretch; }
+
+  .app {
+    border-radius: 0;
+    max-width: 100%;
+    min-height: 100vh;
+    box-shadow: none;
+    border: none;
+  }
+
+  .app-header    { padding: 20px 18px 16px; }
+  .input-section { padding: 14px 18px; }
+  .filter-bar    { padding: 10px 18px; }
+  .status-bar    { padding: 6px 18px; }
+  .task-item     { padding: 11px 18px; }
+  .app-footer    { padding: 10px 18px; }
+
+  /* Always show action buttons on mobile (no hover) */
+  .task-actions  { opacity: 1; }
+}
+
+@media (max-width: 360px) {
+  .filter-btn { padding: 5px 11px; font-size: 0.77rem; }
+  .task-text  { font-size: 0.875rem; }
+  .edit-btn,
+  .delete-btn { padding: 4px 8px; font-size: 0.72rem; }
 }
